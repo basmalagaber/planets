@@ -7,6 +7,7 @@ class Details extends StatelessWidget {
   final int index;
   final List<List<String>> detail;
   final List<String> names;
+  
   final List<String> titles;
   const Details({Key? key, required this.index, required this.detail, required this.names, required this.titles})
       : super(key: key);
