@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'Page_contains.dart';
+import 'home_screen.dart';
 import 'button.dart';
 
 class WelcomePage extends StatelessWidget {
@@ -18,15 +18,14 @@ class WelcomePage extends StatelessWidget {
                 child: Text("Explore\nThe\nUniverse",
                   style: TextStyle(
                     fontSize: 48,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w900,
                     color: Colors.white,
                   ),),
               ),
               Container(
                 margin: EdgeInsets.all(20),
-                child: Button( text: "Explore \t \t \t \t \t \t \t "
-                    "\t \t \t \t \t  ->",
-                  newPage: Information()),
+                child: Button( text: "Explore",
+                  newPage: HomeScreen()),
               ),
             ],
           )),

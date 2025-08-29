@@ -23,6 +23,7 @@ class Button extends StatelessWidget {
             padding: const EdgeInsets.only(left: 20, top: 10, bottom: 10),
           ),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 text,
@@ -31,7 +32,9 @@ class Button extends StatelessWidget {
                   fontSize: 30,
                 ),
               ),
-
+              Icon(Icons.arrow_forward,
+              color: Colors.white,
+              size: 33,)
             ],
           ),
         ),

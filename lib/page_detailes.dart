@@ -1,22 +1,16 @@
 import 'package:flutter/material.dart';
-
-import 'Page_contains.dart';
+import 'package:flutter_3d_controller/flutter_3d_controller.dart';
+import 'home_screen.dart';
 import 'app.dart';
+import 'models/planet.dart';
 
 class Details extends StatelessWidget {
-  final int index;
-  final List<List<String>> detail;
-  final List<String> names;
-  
-  final List<String> titles;
-  const Details({Key? key, required this.index, required this.detail, required this.names, required this.titles})
-      : super(key: key);
+  final PlanetModel planet;
+  Flutter3DController controller = Flutter3DController();
+   Details({Key? key, required this.planet}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final planetData = detail[index];
-    final planName = names[index];
-    final planTitle = titles[index];
     return Scaffold(
       backgroundColor: const Color(0xff0E0E0E),
       body: SafeArea(
@@ -26,15 +20,18 @@ class Details extends StatelessWidget {
             children: [
               Stack(
                 children: [
-                  App(tex1: planName,text2: planTitle,),
+                  App(tex1: planet.name, text2: planet.title),
                   Positioned(
                     left: 16,
                     top: 16,
                     child: ElevatedButton(
                       onPressed: () {
                         Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(builder: (context) => Information()));
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => HomeScreen(),
+                          ),
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xffEE403D),
@@ -47,22 +44,22 @@ class Details extends StatelessWidget {
                   ),
                 ],
               ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Image.asset(
-                  "assets/images/pic$index.png",
-                  width: double.infinity,
-                  height: 300,
+              AspectRatio(
+                aspectRatio: 1,
+                child: Flutter3DViewer(
+                  src: "assets/models/${planet.model3d}",
+                  controller: controller,
                 ),
               ),
-              buildInfoRow("About", "\n${planetData[0]}"),
-              buildInfoRow("Distance from Sun (km)", planetData[1]),
-              buildInfoRow("Length of Day (hours)", planetData[2]),
-              buildInfoRow("Orbital Period (Earth years)", planetData[3]),
-              buildInfoRow("Radius (km)", planetData[4]),
-              buildInfoRow("Mass (kg)", planetData[5]),
-              buildInfoRow("Gravity (m/s²)", planetData[6]),
-              buildInfoRow("Surface Area (km²)", planetData[7]),
+
+              buildInfoRow("About", "\n${planet.about}"),
+              buildInfoRow("Distance from Sun (km)", "${planet.distanceFromSun}"),
+              buildInfoRow("Length of Day (hours)", "${planet.lengthOfDay}"),
+              buildInfoRow("Orbital Period (Earth years)", "${planet.orbitalPeriod}"),
+              buildInfoRow("Radius (km)", "${planet.radius}"),
+              buildInfoRow("Mass (kg)", planet.mass),
+              buildInfoRow("Gravity (m/s²)", "${planet.gravity}"),
+              buildInfoRow("Surface Area (km²)", planet.surfaceArea),
             ],
           ),
         ),
